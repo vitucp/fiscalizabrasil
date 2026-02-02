@@ -3,8 +3,8 @@
 import { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Image from 'next/image';
-import { ArrowLeft, Building2, MapPin, Mail, Phone, Globe, Calendar, GraduationCap, DollarSign, Activity, User, BookOpen } from 'lucide-react';
-import { DeputadoDetalhado, Despesa, DespesaPorCategoria, DespesaPorMes, Ocupacao, OrgaoParticipacao, ProposicaoAutor } from '@/types/deputado-detalhado';
+import { ArrowLeft, Building2, MapPin, Mail, Phone, Globe, Calendar, GraduationCap, DollarSign, Activity, User, BookOpen, ExternalLink, AlertTriangle, Shield, TrendingUp } from 'lucide-react';
+import { DeputadoDetalhado, Despesa, DespesaPorCategoria, DespesaPorMes, Ocupacao, OrgaoParticipacao, ProposicaoAutor, Evento, Frente } from '@/types/deputado-detalhado';
 import { DespesasPorCategoriaChart } from '@/components/DespesasPorCategoriaChart';
 import { DespesasPorMesChart } from '@/components/DespesasPorMesChart';
 import { DespesasLista } from '@/components/DespesasLista';
@@ -13,6 +13,7 @@ import { DeputyCommittees } from '@/components/DeputyCommittees';
 import { DeputyPropositions } from '@/components/DeputyPropositions';
 import { EfficiencyIndex } from '@/components/EfficiencyIndex';
 import { TopProviders } from '@/components/TopProviders';
+import { MonitorGastos } from '@/components/MonitorGastos';
 import { cn } from '@/lib/utils';
 
 type ActiveTab = 'overview' | 'finances' | 'activity' | 'bio';
@@ -165,6 +166,11 @@ export default function DeputadoPage() {
                                     className="object-cover"
                                     sizes="128px"
                                     priority
+                                    unoptimized
+                                    onError={(e) => {
+                                        const target = e.target as HTMLImageElement;
+                                        target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(deputado.ultimoStatus.nome)}&background=CDFF00&color=1a1a1a&size=128`;
+                                    }}
                                 />
                             </div>
 
@@ -363,6 +369,11 @@ export default function DeputadoPage() {
                                     </div>
                                 </div>
                             </div>
+                        </div>
+
+                        {/* Monitor de Gastos Suspeitos */}
+                        <div className="mt-8">
+                            <MonitorGastos despesas={despesas} />
                         </div>
                     </div>
                 )}

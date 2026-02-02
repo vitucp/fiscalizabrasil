@@ -96,9 +96,59 @@ export interface DespesaPorCategoria {
     categoria: string;
     valor: number;
     quantidade: number;
+    percentual?: number;
 }
 
 export interface DespesaPorMes {
     mes: string;
     valor: number;
+}
+
+export interface Evento {
+    id: number;
+    uri: string;
+    dataHoraInicio: string;
+    dataHoraFim: string;
+    situacao: string;
+    descricaoTipo: string;
+    descricao: string;
+    localCamara: {
+        nome: string;
+        prédio: string;
+        sala: string;
+        andar: string;
+    };
+    orgaos: Array<{
+        id: number;
+        uri: string;
+        sigla: string;
+        nome: string;
+        apelido: string;
+        codTipoOrgao: number;
+        tipoOrgao: string;
+        nomePublicacao: string;
+    }>;
+}
+
+export interface Frente {
+    id: number;
+    uri: string;
+    titulo: string;
+    idLegislatura: number;
+    telefone: string;
+    email: string;
+    keywords: string;
+    urlWebsite: string;
+    situacao: string;
+    coordenador: {
+        id: number;
+        uri: string;
+        nome: string;
+        siglaPartido: string;
+        uriPartido: string;
+        siglaUf: string;
+        idLegislatura: number;
+        urlFoto: string;
+        email: string;
+    };
 }

@@ -28,6 +28,7 @@ export function DeputadoCard({ deputado, className }: DeputadoCardProps) {
                             fill
                             className="object-cover"
                             sizes="96px"
+                            unoptimized
                             onError={(e) => {
                                 // Fallback para quando a foto não carregar
                                 const target = e.target as HTMLImageElement;
