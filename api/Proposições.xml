@@ -1,0 +1,1843 @@
+Proposições 
+
+FONTE: https://dadosabertos.camara.leg.br/swagger/api.html
+
+
+GET
+/proposicoes
+Lista configurável de proposições na Câmara
+
+Lista de informações básicas sobre projetos de lei, resoluções, medidas provisórias, emendas, pareceres e todos os outros tipos de proposições na Câmara.
+
+Por padrão, são retornadas todas as proposições que foram apresentadas ou tiveram alguma mudança de situação nos últimos 30 dias. Esse intervalo de tramitação pode ser configurado pelos parâmetros dataInicio e dataFim.
+
+Se for(em) passado(s) um ou mais dos parâmetros...
+
+id
+
+ano
+
+dataApresentacaoInicio
+
+dataApresentacaoFim
+
+idAutor
+
+autor
+
+...o intervalo de tramitação só será levado em consideração se os parâmetros dataInicio e/ou dataFim estiverem explicitamente configurados. Se não estiverem, poderão ser listadas proposições que não tiveram tramitação recente (e a resposta pode demorar bastante).
+
+Parameters
+Name	Description
+id
+array
+(query)
+Número(s) identificador(es) de uma ou mais proposições no Dados Abertos, separados por vírgulas.
+
+siglaTipo
+array
+(query)
+Uma ou mais sigla(s) separadas por vírgulas do(s) tipo(s) das proposições que se deseja obter. A lista de tipos e siglas existentes pode ser obtida em /referencias/proposicoes/siglaTipo
+
+numero
+array
+(query)
+Um ou mais número(s), separados por vírgula, oficialmente atribuídos às proposições segundo o art. 137 do Regimento Interno, como "PL 1234/2016"
+
+ano
+array
+(query)
+Um ou mais ano(s) de apresentação das proposições que serão listadas, separados por vírgulas, no formato AAAA
+
+codTipo
+array
+(query)
+Um ou mais código(s) numérico(s) de tipo específico de proposição, separados por vírgula. A lista de códigos existentes pode ser obtida em /referencias/proposicoes/siglaTipo.
+
+idDeputadoAutor
+array
+(query)
+Um ou mais números identificador(es), separados por vírgula, do(s) deputado(s) autor(es) das proposições que serão listadas. Cada número deve ser o identificador exclusivo de um parlamentar no Dados Abertos
+
+autor
+string
+(query)
+Nome ou parte do nome do(s) autor(es) das proposições que se deseja obter. Deve estar entre aspas
+
+autor
+siglaPartidoAutor
+array
+(query)
+Uma ou mais sigla(s) separadas por vírgulas do(s) partido(s) a que pertençam os autores das proposições a serem listadas
+
+idPartidoAutor
+integer($int64)
+(query)
+Identificador numérico no Dados Abertos do partido a que pertençam os autores das proposições que serão listadas. Esses identificadores podem ser obtidos em /partidos e são mais precisos do que as siglas, que podem ser usadas por partidos diferentes em épocas diferentes
+
+idPartidoAutor
+siglaUfAutor
+array
+(query)
+Uma ou mais sigla(s) de unidade(s) da federação (estados e Distrito Federal) pela(s) qual(quais) o(s) autor(es) das proposições selecionadas tenha(m) sido eleito(s)
+
+keywords
+array
+(query)
+Uma ou mais palavras chaves sobre o tema a que a proposição se relaciona
+
+tramitacaoSenado
+boolean
+(query)
+Indicador booleano, com valor TRUE ou FALSE para trazer apenas proposições que já tenha tramitado no Senado
+
+
+--
+dataInicio
+string($date-time)
+(query)
+Data do início do intervalo de tempo em que tenha havido tramitação das proposições a serem listadas, no formato AAAA-MM-DD. Se omitido, é assumido como a data de 30 dias anteriores à proposição
+
+dataInicio
+dataFim
+string($date-time)
+(query)
+Data do fim do intervalo de tempo em que tenha havido tramitação das proposições a serem listadas. Se omitido, é considerado ser o dia em que é feita a requisição
+
+dataFim
+dataApresentacaoInicio
+string($date-time)
+(query)
+Data do início do intervalo de tempo em que tenham sido apresentadas as proposições a serem listadas, no formato AAAA-MM-DD
+
+dataApresentacaoInicio
+dataApresentacaoFim
+string($date-time)
+(query)
+Data do fim do intervalo de tempo em que tenham sido apresentadas as proposições a serem listadas
+
+dataApresentacaoFim
+codSituacao
+array
+(query)
+Código(s) numérico(s), separados por vírgulas, do tipo de situação em que se encontram as proposições que serão listadas. As situações possíveis podem ser obtidas em /referencias/proposicoes/codSituacao. Atenção: este parâmetro pode apresentar resultados inesperados, por problemas com o registro dos dados.
+
+codTema
+array
+(query)
+Código(s) numérico(s), separados por vírgulas, das áreas temáticas das proposições que serão listadas. Os temas possíveis podem ser obtidos em /referencias/proposicoes/codTema
+
+pagina
+integer($int32)
+(query)
+Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+
+pagina
+itens
+integer($int32)
+(query)
+Número máximo de itens na página que se deseja obter com esta requisição.
+
+itens
+ordem
+string
+(query)
+O sentido da ordenação: asc para A a Z ou 0 a 9, e desc para Z a A ou 9 a 0.
+
+Default value : ASC
+
+ASC
+ordenarPor
+string
+(query)
+Nome do campo pelo qual a lista deve ser ordenada: id, codTipo, siglaTipo, numero ou ano
+
+Default value : id
+
+id
+Accept
+string
+(header)
+Available values : application/json, application/xml
+
+
+--
+Responses
+Code	Description	Links
+200	
+Lista retornada com sucesso
+
+Media type
+
+application/json
+Controls Accept header.
+Example Value
+Schema
+{
+  "dados": [
+    {}
+  ],
+  "links": [
+    {
+      "href": "string",
+      "rel": "string",
+      "type": "string"
+    }
+  ]
+}
+No links
+400	
+Requisição inválida
+
+Media type
+
+application/json
+Example Value
+Schema
+{
+  "dados": [
+    {}
+  ],
+  "links": [
+    {
+      "href": "string",
+      "rel": "string",
+      "type": "string"
+    }
+  ]
+}
+No links
+404	
+Não encontrado
+
+Media type
+
+application/json
+Example Value
+Schema
+{
+  "dados": [
+    {}
+  ],
+  "links": [
+    {
+      "href": "string",
+      "rel": "string",
+      "type": "string"
+    }
+  ]
+}
+
+*****************************************
+GET
+/proposicoes/{id}
+Informações detalhadas sobre uma proposição específica
+
+ex de retorno : <xml>
+<dados>
+<id>104333</id>
+<uri>https://dadosabertos.camara.leg.br/api/v2/proposicoes/104333</uri>
+<siglaTipo>PL</siglaTipo>
+<codTipo>139</codTipo>
+<numero>11</numero>
+<ano>2003</ano>
+<ementa>Proíbe a veiculação de peças publicitárias, em qualquer meio de comunicação, que utilizem imagens sexuais como atrativo.</ementa>
+<dataApresentacao>2003-02-18T14:35</dataApresentacao>
+<uriOrgaoNumerador>https://dadosabertos.camara.leg.br/api/v2/orgaos/2002</uriOrgaoNumerador>
+<statusProposicao>
+<dataHora>2025-11-06T16:06</dataHora>
+<sequencia>83</sequencia>
+<siglaOrgao>MESA</siglaOrgao>
+<uriOrgao>https://dadosabertos.camara.leg.br/api/v2/orgaos/4</uriOrgao>
+<uriUltimoRelator>https://dadosabertos.camara.leg.br/api/v2/deputados/220537</uriUltimoRelator>
+<regime>Prioridade (Art. 151, II, RICD)</regime>
+<descricaoTramitacao>Apensação</descricaoTramitacao>
+<codTipoTramitacao>106</codTipoTramitacao>
+<descricaoSituacao>Aguardando Parecer</descricaoSituacao>
+<codSituacao>915</codSituacao>
+<despacho>Apensação da proposição PL-4564/2025 à proposição PL-5421/2023.</despacho>
+<url/>
+<ambito>Regimental</ambito>
+<apreciacao>Proposição Sujeita à Apreciação do Plenário</apreciacao>
+</statusProposicao>
+<uriAutores>https://dadosabertos.camara.leg.br/api/v2/proposicoes/104333/autores</uriAutores>
+<descricaoTipo>Projeto de Lei</descricaoTipo>
+<ementaDetalhada/>
+<keywords>Proibição, utilização, imagem, pornografia, sexo, nudez, publicidade, propaganda comercial, televisão, cartaz, revista, rótulo, embalagem, transporte, divulgação, produto, marca, infrator, pena, multa, tipicidade, crime, pedofilia, participação, criança, adolescente, pena de reclusão.</keywords>
+<uriPropPrincipal/>
+<uriPropAnterior/>
+<uriPropPosterior/>
+<urlInteiroTeor>https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=113725</urlInteiroTeor>
+<urnFinal/>
+<texto/>
+<justificativa/>
+</dados>
+<links>
+<link>
+<rel>self</rel>
+<href>https://dadosabertos.camara.leg.br/api/v2/proposicoes/104333</href>
+</link>
+</links>
+</xml>
+
+
+*****************************************
+GET
+/proposicoes/{id}/autores
+Lista pessoas e/ou entidades autoras de uma proposição
+
+
+Retorna uma lista em que cada item identifica uma pessoa ou entidade que é autora da proposição identificada por {id}. Além de deputados, também podem ser autores de proposições os senadores, a sociedade civil, assembleias legislativas e os poderes Executivo e Judiciário.
+
+Pelo Regimento da Câmara, todos os que assinam uma proposição são considerados autores (art. 102), tanto os proponentes quanto os apoiadores.
+
+Para obter mais informações sobre cada autor, é recomendável acessar, se disponível, a URL que é valor do campo uri.
+
+Parameters
+Name	Description
+id *
+integer($int64)
+(path)
+Identificador alfanumérico da entidade
+
+id
+Accept
+string
+(header)
+Available values : application/json, application/xml
+
+
+--
+Responses
+Code	Description	Links
+200	
+Lista retornada com sucesso
+
+Media type
+
+application/json
+Controls Accept header.
+Example Value
+Schema
+{
+  "dados": [
+    {
+      "codTipo": 0,
+      "nome": "string",
+      "ordemAssinatura": 0,
+      "proponente": 0,
+      "tipo": "string",
+      "uri": "string"
+    }
+  ],
+  "links": [
+    {
+      "href": "string",
+      "rel": "string",
+      "type": "string"
+    }
+  ]
+}
+No links
+400	
+Requisição inválida
+
+Media type
+
+application/json
+Example Value
+Schema
+{
+  "dados": [
+    {
+      "codTipo": 0,
+      "nome": "string",
+      "ordemAssinatura": 0,
+      "proponente": 0,
+      "tipo": "string",
+      "uri": "string"
+    }
+  ],
+  "links": [
+    {
+      "href": "string",
+      "rel": "string",
+      "type": "string"
+    }
+  ]
+}
+No links
+404	
+Não encontrado
+
+Media type
+
+application/json
+Example Value
+Schema
+{
+  "dados": [
+    {
+      "codTipo": 0,
+      "nome": "string",
+      "ordemAssinatura": 0,
+      "proponente": 0,
+      "tipo": "string",
+      "uri": "string"
+    }
+  ],
+  "links": [
+    {
+      "href": "string",
+      "rel": "string",
+      "type": "string"
+    }
+  ]
+}
+
+
+
+*****************************************
+GET
+/proposicoes/{id}/relacionadas
+Uma lista de proposições relacionadas a uma em especial
+
+
+Lista de informações básicas sobre proposições que de alguma forma se relacionam com a proposição identificada por {id}, como pareceres, requerimentos, substitutivos, etc.
+
+Parameters
+Name	Description
+id *
+integer($int64)
+(path)
+Id da proposição
+
+id
+Accept
+string
+(header)
+Available values : application/json, application/xml
+
+
+--
+Responses
+Code	Description	Links
+200	
+Lista retornada com sucesso
+
+Media type
+
+application/json
+Controls Accept header.
+Example Value
+Schema
+{
+  "dados": [
+    {
+      "ano": "string",
+      "codTipo": "string",
+      "dataApresentacao": "string",
+      "ementa": "string",
+      "id": 0,
+      "numero": "string",
+      "siglaTipo": "string",
+      "uri": "string"
+    }
+  ],
+  "links": [
+    {
+      "href": "string",
+      "rel": "string",
+      "type": "string"
+    }
+  ]
+}
+No links
+400	
+Requisição inválida
+
+Media type
+
+application/json
+Example Value
+Schema
+{
+  "dados": [
+    {
+      "ano": "string",
+      "codTipo": "string",
+      "dataApresentacao": "string",
+      "ementa": "string",
+      "id": 0,
+      "numero": "string",
+      "siglaTipo": "string",
+      "uri": "string"
+    }
+  ],
+  "links": [
+    {
+      "href": "string",
+      "rel": "string",
+      "type": "string"
+    }
+  ]
+}
+No links
+404	
+Não encontrado
+
+Media type
+
+application/json
+Example Value
+Schema
+{
+  "dados": [
+    {
+      "ano": "string",
+      "codTipo": "string",
+      "dataApresentacao": "string",
+      "ementa": "string",
+      "id": 0,
+      "numero": "string",
+      "siglaTipo": "string",
+      "uri": "string"
+    }
+  ],
+  "links": [
+    {
+      "href": "string",
+      "rel": "string",
+      "type": "string"
+    }
+  ]
+}
+
+*****************************************
+GET
+/proposicoes/{id}/temas
+Lista de áreas temáticas de uma proposição
+
+
+Lista em que cada item traz informações sobre uma área temática à qual a proposição identificada por {id} se relaciona, segundo classificação oficial do Centro de Documentação e Informação da Câmara.
+
+Parameters
+Name	Description
+id *
+integer($int64)
+(path)
+Id da proposição
+
+id
+Accept
+string
+(header)
+Available values : application/json, application/xml
+
+
+--
+Responses
+Code	Description	Links
+200	
+Lista retornada com sucesso
+
+Media type
+
+application/json
+Controls Accept header.
+Example Value
+Schema
+{
+  "dados": [
+    {
+      "codTema": 0,
+      "relevancia": 0,
+      "tema": "string"
+    }
+  ],
+  "links": [
+    {
+      "href": "string",
+      "rel": "string",
+      "type": "string"
+    }
+  ]
+}
+No links
+400	
+Requisição inválida
+
+Media type
+
+application/json
+Example Value
+Schema
+{
+  "dados": [
+    {
+      "codTema": 0,
+      "relevancia": 0,
+      "tema": "string"
+    }
+  ],
+  "links": [
+    {
+      "href": "string",
+      "rel": "string",
+      "type": "string"
+    }
+  ]
+}
+No links
+404	
+Não encontrado
+
+Media type
+
+application/json
+Example Value
+Schema
+{
+  "dados": [
+    {
+      "codTema": 0,
+      "relevancia": 0,
+      "tema": "string"
+    }
+  ],
+  "links": [
+    {
+      "href": "string",
+      "rel": "string",
+      "type": "string"
+    }
+  ]
+}
+
+*****************************************
+GET
+/proposicoes/{id}/tramitacoes
+O histórico de passos na tramitação de uma proposta
+
+
+Lista que traz, como cada item, um "retrato" de informações que podem ser alteradas a cada etapa de tramitação na vida de uma proposição (como regime de tramitação e situação) e informações sobre o que causou esse novo estado.
+
+Esta representação das tramitações ainda é provisória.
+
+Parameters
+Name	Description
+id *
+integer($int64)
+(path)
+Identificador numérico da proposição
+
+id
+dataInicio
+string
+(query)
+Data do início da tramitação, no formato AAAA-MM-DD.
+
+dataInicio
+dataFim
+string
+(query)
+Data do fim da tramitação
+
+dataFim
+Accept
+string
+(header)
+Available values : application/json, application/xml
+
+
+--
+Responses
+Code	Description	Links
+200	
+Lista retornada com sucesso
+
+Media type
+
+application/json
+Controls Accept header.
+Example Value
+Schema
+{
+  "dados": [
+    {
+      "id": 0,
+      "idLegislatura": 0,
+      "titulo": "string",
+      "uri": "string"
+    }
+  ],
+  "links": [
+    {
+      "href": "string",
+      "rel": "string",
+      "type": "string"
+    }
+  ]
+}
+No links
+400	
+Requisição inválida
+
+Media type
+
+application/json
+Example Value
+Schema
+{
+  "dados": [
+    {
+      "ambito": "string",
+      "apreciacao": "string",
+      "codSituacao": 0,
+      "codTipoTramitacao": "string",
+      "dataHora": "string",
+      "descricaoSituacao": "string",
+      "descricaoTramitacao": "string",
+      "despacho": "string",
+      "regime": "string",
+      "sequencia": 0,
+      "siglaOrgao": "string",
+      "uriOrgao": "string",
+      "uriUltimoRelator": "string",
+      "url": "string"
+    }
+  ],
+  "links": [
+    {
+      "href": "string",
+      "rel": "string",
+      "type": "string"
+    }
+  ]
+}
+No links
+404	
+Não encontrado
+
+Media type
+
+application/json
+Example Value
+Schema
+{
+  "dados": [
+    {
+      "ambito": "string",
+      "apreciacao": "string",
+      "codSituacao": 0,
+      "codTipoTramitacao": "string",
+      "dataHora": "string",
+      "descricaoSituacao": "string",
+      "descricaoTramitacao": "string",
+      "despacho": "string",
+      "regime": "string",
+      "sequencia": 0,
+      "siglaOrgao": "string",
+      "uriOrgao": "string",
+      "uriUltimoRelator": "string",
+      "url": "string"
+    }
+  ],
+  "links": [
+    {
+      "href": "string",
+      "rel": "string",
+      "type": "string"
+    }
+  ]
+}
+
+*****************************************
+GET
+/proposicoes/{id}/votacoes
+Informações detalhadas de votações sobre uma proposição específica
+
+Retorna uma lista de identificadores básicos sobre as votações na Câmara que tiveram a proposição {id} como objeto ou como afetada pelos seus resultados. Dados complementares sobre cada votação listada podem ser obtidos no recurso /votacoes/{id}.
+
+Para compreender melhor os dados sobre votações, veja a página de tutorial do Portal de Dados Abertos.
+
+Parameters
+Name	Description
+ordem
+string
+(query)
+O sentido da ordenação: asc para A a Z ou 0 a 9, e desc para Z a A ou 9 a 0.
+
+Default value : DESC
+
+DESC
+ordenarPor
+string
+(query)
+Nome do campo pelo qual a lista será ordenada: id, dataHoraRegistro
+
+Default value : dataHoraRegistro
+
+dataHoraRegistro
+id *
+integer($int64)
+(path)
+Identificador numérico da proposição
+
+id
+Accept
+string
+(header)
+Available values : application/json, application/xml
+
+
+--
+Responses
+Code	Description	Links
+200	
+Lista retornada com sucesso
+
+Media type
+
+application/json
+Controls Accept header.
+Example Value
+Schema
+{
+  "dados": [
+    {
+      "aprovacao": 0,
+      "data": "string",
+      "dataHoraRegistro": "string",
+      "descricao": "string",
+      "id": "string",
+      "proposicaoObjeto": "string",
+      "siglaOrgao": "string",
+      "uri": "string",
+      "uriEvento": "string",
+      "uriOrgao": "string",
+      "uriProposicaoObjeto": "string"
+    }
+  ],
+  "links": [
+    {
+      "href": "string",
+      "rel": "string",
+      "type": "string"
+    }
+  ]
+}
+No links
+400	
+Requisição inválida
+
+Media type
+
+application/json
+Example Value
+Schema
+{
+  "dados": [
+    {
+      "aprovacao": 0,
+      "data": "string",
+      "dataHoraRegistro": "string",
+      "descricao": "string",
+      "id": "string",
+      "proposicaoObjeto": "string",
+      "siglaOrgao": "string",
+      "uri": "string",
+      "uriEvento": "string",
+      "uriOrgao": "string",
+      "uriProposicaoObjeto": "string"
+    }
+  ],
+  "links": [
+    {
+      "href": "string",
+      "rel": "string",
+      "type": "string"
+    }
+  ]
+}
+No links
+404	
+Não encontrado
+
+Media type
+
+application/json
+Example Value
+Schema
+{
+  "dados": [
+    {
+      "aprovacao": 0,
+      "data": "string",
+      "dataHoraRegistro": "string",
+      "descricao": "string",
+      "id": "string",
+      "proposicaoObjeto": "string",
+      "siglaOrgao": "string",
+      "uri": "string",
+      "uriEvento": "string",
+      "uriOrgao": "string",
+      "uriProposicaoObjeto": "string"
+    }
+  ],
+  "links": [
+    {
+      "href": "string",
+      "rel": "string",
+      "type": "string"
+    }
+  ]
+}
+
+*****************************************
+GET
+/referencias/proposicoes/codSituacao
+Os possíveis estados de tramitação de uma proposição
+
+Uma lista de identificadores das diversas situações de tramitação em que uma proposição pode se encontrar, como Encaminhada à Publicação, Aguardando Análise, Devolvida ao Autor, etc.
+
+Parameters
+No parameters
+
+Responses
+Code	Description	Links
+200	
+Lista retornada com sucesso
+
+Media type
+
+application/json
+Controls Accept header.
+Example Value
+Schema
+{
+  "dados": [
+    {
+      "cod": "string",
+      "descricao": "string",
+      "nome": "string",
+      "sigla": "string"
+    }
+  ],
+  "links": [
+    {
+      "href": "string",
+      "rel": "string",
+      "type": "string"
+    }
+  ]
+}
+No links
+400	
+Requisição inválida
+
+Media type
+
+application/json
+Example Value
+Schema
+{
+  "dados": [
+    {
+      "cod": "string",
+      "descricao": "string",
+      "nome": "string",
+      "sigla": "string"
+    }
+  ],
+  "links": [
+    {
+      "href": "string",
+      "rel": "string",
+      "type": "string"
+    }
+  ]
+}
+No links
+404	
+Não encontrado
+
+Media type
+
+application/json
+Example Value
+Schema
+{
+  "dados": [
+    {
+      "cod": "string",
+      "descricao": "string",
+      "nome": "string",
+      "sigla": "string"
+    }
+  ],
+  "links": [
+    {
+      "href": "string",
+      "rel": "string",
+      "type": "string"
+    }
+  ]
+}
+
+
+*****************************************
+GET
+/referencias/proposicoes/codTema
+Os vários tipos de temas existentes
+
+
+Uma lista de identificadores numéricos e nome dos temas que uma proposição pode apresentar.
+
+Parameters
+No parameters
+
+Responses
+Code	Description	Links
+200	
+Lista retornada com sucesso
+
+Media type
+
+application/json
+Controls Accept header.
+Example Value
+Schema
+{
+  "dados": [
+    {
+      "dataHoraFim": "string",
+      "dataHoraInicio": "string",
+      "descricao": "string",
+      "descricaoTipo": "string",
+      "id": 0,
+      "localCamara": {
+        "andar": "string",
+        "nome": "string",
+        "predio": "string",
+        "sala": "string"
+      },
+      "localExterno": "string",
+      "orgaos": [
+        {
+          "apelido": "string",
+          "codTipoOrgao": 0,
+          "id": 0,
+          "nome": "string",
+          "nomePublicacao": "string",
+          "nomeResumido": "string",
+          "sigla": "string",
+          "tipoOrgao": "string",
+          "uri": "string"
+        }
+      ],
+      "situacao": "string",
+      "uri": "string",
+      "urlRegistro": "string"
+    }
+  ],
+  "links": [
+    {
+      "href": "string",
+      "rel": "string",
+      "type": "string"
+    }
+  ]
+}
+No links
+400	
+Requisição inválida
+
+Media type
+
+application/json
+Example Value
+Schema
+{
+  "dados": [
+    {
+      "cod": "string",
+      "descricao": "string",
+      "nome": "string",
+      "sigla": "string"
+    }
+  ],
+  "links": [
+    {
+      "href": "string",
+      "rel": "string",
+      "type": "string"
+    }
+  ]
+}
+No links
+404	
+Não encontrado
+
+Media type
+
+application/json
+Example Value
+Schema
+{
+  "dados": [
+    {
+      "cod": "string",
+      "descricao": "string",
+      "nome": "string",
+      "sigla": "string"
+    }
+  ],
+  "links": [
+    {
+      "href": "string",
+      "rel": "string",
+      "type": "string"
+    }
+  ]
+}
+
+
+*****************************************
+GET
+/referencias/proposicoes/codTipoAutor
+Entidades que podem ser autoras de proposições
+
+
+Uma lista de códigos numéricos e descritores dos tipos de parlamentares, órgãos da Câmara e instituições que podem ser autores de proposições.
+
+Parameters
+No parameters
+
+Responses
+Code	Description	Links
+200	
+Lista retornada com sucesso
+
+Media type
+
+application/json
+Controls Accept header.
+Example Value
+Schema
+{
+  "dados": [
+    {
+      "cod": "string",
+      "descricao": "string",
+      "nome": "string",
+      "sigla": "string"
+    }
+  ],
+  "links": [
+    {
+      "href": "string",
+      "rel": "string",
+      "type": "string"
+    }
+  ]
+}
+No links
+400	
+Requisição inválida
+
+Media type
+
+application/json
+Example Value
+Schema
+{
+  "dados": [
+    {
+      "cod": "string",
+      "descricao": "string",
+      "nome": "string",
+      "sigla": "string"
+    }
+  ],
+  "links": [
+    {
+      "href": "string",
+      "rel": "string",
+      "type": "string"
+    }
+  ]
+}
+No links
+404	
+Não encontrado
+
+Media type
+
+application/json
+Example Value
+Schema
+{
+  "dados": [
+    {
+      "cod": "string",
+      "descricao": "string",
+      "nome": "string",
+      "sigla": "string"
+    }
+  ],
+  "links": [
+    {
+      "href": "string",
+      "rel": "string",
+      "type": "string"
+    }
+  ]
+}
+
+*****************************************
+GET
+/referencias/proposicoes/codTipoTramitacao
+Os vários tipos de tramitação existentes
+
+
+
+
+Uma lista de identificadores numéricos, siglas e descrições dos tipos de tramitações em que uma proposição pode se encontrar, como Apensação, Despacho, Devolução ao autor, etc.
+
+Parameters
+No parameters
+
+Responses
+Code	Description	Links
+200	
+Lista retornada com sucesso
+
+Media type
+
+application/json
+Controls Accept header.
+Example Value
+Schema
+{
+  "dados": [
+    {
+      "dataHoraFim": "string",
+      "dataHoraInicio": "string",
+      "descricao": "string",
+      "descricaoTipo": "string",
+      "id": 0,
+      "localCamara": {
+        "andar": "string",
+        "nome": "string",
+        "predio": "string",
+        "sala": "string"
+      },
+      "localExterno": "string",
+      "orgaos": [
+        {
+          "apelido": "string",
+          "codTipoOrgao": 0,
+          "id": 0,
+          "nome": "string",
+          "nomePublicacao": "string",
+          "nomeResumido": "string",
+          "sigla": "string",
+          "tipoOrgao": "string",
+          "uri": "string"
+        }
+      ],
+      "situacao": "string",
+      "uri": "string",
+      "urlRegistro": "string"
+    }
+  ],
+  "links": [
+    {
+      "href": "string",
+      "rel": "string",
+      "type": "string"
+    }
+  ]
+}
+No links
+400	
+Requisição inválida
+
+Media type
+
+application/json
+Example Value
+Schema
+{
+  "dados": [
+    {
+      "cod": "string",
+      "descricao": "string",
+      "nome": "string",
+      "sigla": "string"
+    }
+  ],
+  "links": [
+    {
+      "href": "string",
+      "rel": "string",
+      "type": "string"
+    }
+  ]
+}
+No links
+404	
+Não encontrado
+
+Media type
+
+application/json
+Example Value
+Schema
+{
+  "dados": [
+    {
+      "cod": "string",
+      "descricao": "string",
+      "nome": "string",
+      "sigla": "string"
+    }
+  ],
+  "links": [
+    {
+      "href": "string",
+      "rel": "string",
+      "type": "string"
+    }
+  ]
+}
+
+*****************************************
+GET
+/referencias/proposicoes/siglaTipo
+Os vários tipos de proposições existentes
+
+Uma lista de identificadores numéricos, siglas e descrições dos tipos de proposições que existem ou já existiram no Congresso, tais como PEC, Requerimento, Emenda de Plenário e outros.
+
+Parameters
+No parameters
+
+Responses
+Code	Description	Links
+200	
+Lista retornada com sucesso
+
+Media type
+
+application/json
+Controls Accept header.
+Example Value
+Schema
+{
+  "dados": [
+    {
+      "dataHoraFim": "string",
+      "dataHoraInicio": "string",
+      "descricao": "string",
+      "descricaoTipo": "string",
+      "id": 0,
+      "localCamara": {
+        "andar": "string",
+        "nome": "string",
+        "predio": "string",
+        "sala": "string"
+      },
+      "localExterno": "string",
+      "orgaos": [
+        {
+          "apelido": "string",
+          "codTipoOrgao": 0,
+          "id": 0,
+          "nome": "string",
+          "nomePublicacao": "string",
+          "nomeResumido": "string",
+          "sigla": "string",
+          "tipoOrgao": "string",
+          "uri": "string"
+        }
+      ],
+      "situacao": "string",
+      "uri": "string",
+      "urlRegistro": "string"
+    }
+  ],
+  "links": [
+    {
+      "href": "string",
+      "rel": "string",
+      "type": "string"
+    }
+  ]
+}
+No links
+400	
+Requisição inválida
+
+Media type
+
+application/json
+Example Value
+Schema
+{
+  "dados": [
+    {
+      "cod": "string",
+      "descricao": "string",
+      "nome": "string",
+      "sigla": "string"
+    }
+  ],
+  "links": [
+    {
+      "href": "string",
+      "rel": "string",
+      "type": "string"
+    }
+  ]
+}
+No links
+404	
+Não encontrado
+
+Media type
+
+application/json
+Example Value
+Schema
+{
+  "dados": [
+    {
+      "cod": "string",
+      "descricao": "string",
+      "nome": "string",
+      "sigla": "string"
+    }
+  ],
+  "links": [
+    {
+      "href": "string",
+      "rel": "string",
+      "type": "string"
+    }
+  ]
+}
+
+*****************************************
+GET
+/referencias/situacoesProposicao
+Os possíveis estados de tramitação de uma proposição
+
+
+Uma lista de identificadores das diversas situações de tramitação em que uma proposição pode se encontrar, como Encaminhada à Publicação, Aguardando Análise, Devolvida ao Autor, etc.
+
+Parameters
+No parameters
+
+Responses
+Code	Description	Links
+200	
+Lista retornada com sucesso
+
+Media type
+
+application/json
+Controls Accept header.
+Example Value
+Schema
+{
+  "dados": [
+    {
+      "cod": "string",
+      "descricao": "string",
+      "nome": "string",
+      "sigla": "string"
+    }
+  ],
+  "links": [
+    {
+      "href": "string",
+      "rel": "string",
+      "type": "string"
+    }
+  ]
+}
+No links
+400	
+Requisição inválida
+
+Media type
+
+application/json
+Example Value
+Schema
+{
+  "dados": [
+    {
+      "cod": "string",
+      "descricao": "string",
+      "nome": "string",
+      "sigla": "string"
+    }
+  ],
+  "links": [
+    {
+      "href": "string",
+      "rel": "string",
+      "type": "string"
+    }
+  ]
+}
+No links
+404	
+Não encontrado
+
+Media type
+
+application/json
+Example Value
+Schema
+{
+  "dados": [
+    {
+      "cod": "string",
+      "descricao": "string",
+      "nome": "string",
+      "sigla": "string"
+    }
+  ],
+  "links": [
+    {
+      "href": "string",
+      "rel": "string",
+      "type": "string"
+    }
+  ]
+}
+
+*****************************************
+GET
+/referencias/tiposAutor
+Entidades que podem ser autoras de proposições
+
+
+Uma lista de códigos numéricos e descritores dos tipos de parlamentares, órgãos da Câmara e instituições que podem ser autores de proposições.
+
+Parameters
+No parameters
+
+Responses
+Code	Description	Links
+200	
+Lista retornada com sucesso
+
+Media type
+
+application/json
+Controls Accept header.
+Example Value
+Schema
+{
+  "dados": [
+    {
+      "cod": "string",
+      "descricao": "string",
+      "nome": "string",
+      "sigla": "string"
+    }
+  ],
+  "links": [
+    {
+      "href": "string",
+      "rel": "string",
+      "type": "string"
+    }
+  ]
+}
+No links
+400	
+Requisição inválida
+
+Media type
+
+application/json
+Example Value
+Schema
+{
+  "dados": [
+    {
+      "cod": "string",
+      "descricao": "string",
+      "nome": "string",
+      "sigla": "string"
+    }
+  ],
+  "links": [
+    {
+      "href": "string",
+      "rel": "string",
+      "type": "string"
+    }
+  ]
+}
+No links
+404	
+Não encontrado
+
+Media type
+
+application/json
+Example Value
+Schema
+{
+  "dados": [
+    {
+      "cod": "string",
+      "descricao": "string",
+      "nome": "string",
+      "sigla": "string"
+    }
+  ],
+  "links": [
+    {
+      "href": "string",
+      "rel": "string",
+      "type": "string"
+    }
+  ]
+}
+
+*****************************************
+GET
+/referencias/tiposProposicao
+Os vários tipos de proposições existentes
+
+Uma lista de identificadores numéricos, siglas e descrições dos tipos de proposições que existem ou já existiram no Congresso, tais como PEC, Requerimento, Emenda de Plenário e outros.
+
+Parameters
+No parameters
+
+Responses
+Code	Description	Links
+200	
+Lista retornada com sucesso
+
+Media type
+
+application/json
+Controls Accept header.
+Example Value
+Schema
+{
+  "dados": [
+    {
+      "dataHoraFim": "string",
+      "dataHoraInicio": "string",
+      "descricao": "string",
+      "descricaoTipo": "string",
+      "id": 0,
+      "localCamara": {
+        "andar": "string",
+        "nome": "string",
+        "predio": "string",
+        "sala": "string"
+      },
+      "localExterno": "string",
+      "orgaos": [
+        {
+          "apelido": "string",
+          "codTipoOrgao": 0,
+          "id": 0,
+          "nome": "string",
+          "nomePublicacao": "string",
+          "nomeResumido": "string",
+          "sigla": "string",
+          "tipoOrgao": "string",
+          "uri": "string"
+        }
+      ],
+      "situacao": "string",
+      "uri": "string",
+      "urlRegistro": "string"
+    }
+  ],
+  "links": [
+    {
+      "href": "string",
+      "rel": "string",
+      "type": "string"
+    }
+  ]
+}
+No links
+400	
+Requisição inválida
+
+Media type
+
+application/json
+Example Value
+Schema
+{
+  "dados": [
+    {
+      "cod": "string",
+      "descricao": "string",
+      "nome": "string",
+      "sigla": "string"
+    }
+  ],
+  "links": [
+    {
+      "href": "string",
+      "rel": "string",
+      "type": "string"
+    }
+  ]
+}
+No links
+404	
+Não encontrado
+
+Media type
+
+application/json
+Example Value
+Schema
+{
+  "dados": [
+    {
+      "cod": "string",
+      "descricao": "string",
+      "nome": "string",
+      "sigla": "string"
+    }
+  ],
+  "links": [
+    {
+      "href": "string",
+      "rel": "string",
+      "type": "string"
+    }
+  ]
+}
+
+*****************************************
+GET
+/referencias/tiposTramitacao
+Os vários tipos de tramitação existentes
+
+Uma lista de identificadores numéricos, siglas e descrições dos tipos de tramitações em que uma proposição pode se encontrar, como Apensação, Despacho, Devolução ao autor, etc.
+
+Parameters
+No parameters
+
+Responses
+Code	Description	Links
+200	
+Lista retornada com sucesso
+
+Media type
+
+application/json
+Controls Accept header.
+Example Value
+Schema
+{
+  "dados": [
+    {
+      "dataHoraFim": "string",
+      "dataHoraInicio": "string",
+      "descricao": "string",
+      "descricaoTipo": "string",
+      "id": 0,
+      "localCamara": {
+        "andar": "string",
+        "nome": "string",
+        "predio": "string",
+        "sala": "string"
+      },
+      "localExterno": "string",
+      "orgaos": [
+        {
+          "apelido": "string",
+          "codTipoOrgao": 0,
+          "id": 0,
+          "nome": "string",
+          "nomePublicacao": "string",
+          "nomeResumido": "string",
+          "sigla": "string",
+          "tipoOrgao": "string",
+          "uri": "string"
+        }
+      ],
+      "situacao": "string",
+      "uri": "string",
+      "urlRegistro": "string"
+    }
+  ],
+  "links": [
+    {
+      "href": "string",
+      "rel": "string",
+      "type": "string"
+    }
+  ]
+}
+No links
+400	
+Requisição inválida
+
+Media type
+
+application/json
+Example Value
+Schema
+{
+  "dados": [
+    {
+      "cod": "string",
+      "descricao": "string",
+      "nome": "string",
+      "sigla": "string"
+    }
+  ],
+  "links": [
+    {
+      "href": "string",
+      "rel": "string",
+      "type": "string"
+    }
+  ]
+}
+No links
+404	
+Não encontrado
+
+Media type
+
+application/json
+Example Value
+Schema
+{
+  "dados": [
+    {
+      "cod": "string",
+      "descricao": "string",
+      "nome": "string",
+      "sigla": "string"
+    }
+  ],
+  "links": [
+    {
+      "href": "string",
+      "rel": "string",
+      "type": "string"
+    }
+  ]
+}
